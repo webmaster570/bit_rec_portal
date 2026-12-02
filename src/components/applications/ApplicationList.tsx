@@ -523,6 +523,48 @@ export const ApplicationList: React.FC = () => {
                   </div>
                 )}
 
+              {/* Professional Referees */}
+              {selectedAppDetail.referees &&
+                selectedAppDetail.referees.some(
+                  (ref) =>
+                    ref.name?.trim() ||
+                    ref.designation?.trim() ||
+                    ref.email?.trim() ||
+                    ref.mobile?.trim() ||
+                    ref.address?.trim()
+                ) && (
+                  <div className="bg-slate-50 p-4 rounded-xl space-y-3">
+                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2">
+                      Professional Referees
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {selectedAppDetail.referees
+                        .filter(
+                          (ref) =>
+                            ref.name?.trim() ||
+                            ref.designation?.trim() ||
+                            ref.email?.trim() ||
+                            ref.mobile?.trim() ||
+                            ref.address?.trim()
+                        )
+                        .map((ref, idx) => (
+                          <div key={idx} className="p-3 bg-white border border-slate-200 rounded-lg space-y-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold text-slate-900">{ref.name || '-'}</span>
+                              <span className="text-[10px] font-bold text-slate-400 uppercase">Referee #{idx + 1}</span>
+                            </div>
+                            <span className="text-indigo-600 font-semibold block">{ref.designation || '-'}</span>
+                            <span className="text-slate-500 block">{ref.address || '-'}</span>
+                            <div className="flex flex-wrap gap-x-3 gap-y-1 text-slate-600 pt-1">
+                              <span>{ref.email || '-'}</span>
+                              <span className="font-mono">{ref.mobile || '-'}</span>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                )}
+
               {/* Uploaded Documents */}
               <div className="bg-slate-50 p-4 rounded-xl  space-y-3">
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2">

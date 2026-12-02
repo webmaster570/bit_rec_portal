@@ -297,6 +297,36 @@ export const ApplicationPreviewModal: React.FC<Props> = ({ application, drive, o
                 </div>
               </section>
 
+              {/* PRESENT EMPLOYMENT DETAILS */}
+              <section className="space-y-4 pt-4">
+                <h3 className="flex items-center gap-2 bg-slate-100 text-black border border-slate-300 px-4 py-1.5 font-bold uppercase tracking-widest text-[11pt] skew-x-[-10deg]">
+                  <span className="skew-x-[10deg]">Present Employment Details</span>
+                </h3>
+                <div className="overflow-hidden border border-slate-900 rounded-lg">
+                  <table className="w-full border-collapse text-[9pt] font-sans">
+                    <tbody className="divide-y divide-slate-200">
+                      {[
+                        { label: 'Name of the Post', val: application.presentEmploymentDetails?.postName },
+                        { label: 'Type of appointment', val: application.presentEmploymentDetails?.appointmentType },
+                        { label: 'Date of Appointment', val: application.presentEmploymentDetails?.dateOfAppointment },
+                        { label: "Employer's Name", val: application.presentEmploymentDetails?.employerName },
+                        { label: 'Pay Band and Grade Pay(6th CPC)/Equivalent', val: application.presentEmploymentDetails?.payBandAndGradePay },
+                        { label: 'Pay Level/Equivalent', val: application.presentEmploymentDetails?.payLevel },
+                        { label: 'Gross Emoluments', val: application.presentEmploymentDetails?.grossEmoluments },
+                        { label: 'Age of retirement in the Present Post', val: application.presentEmploymentDetails?.retirementAge },
+                        { label: 'Date of retirement in the Present Post', val: application.presentEmploymentDetails?.retirementDate },
+                        { label: 'Whether you are receiving any pension', val: application.presentEmploymentDetails?.receivingPension },
+                      ].map((row, idx) => (
+                        <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40'}>
+                          <td className="w-1/2 p-2.5 border-r border-slate-300 font-bold text-slate-800">{row.label}</td>
+                          <td className="w-1/2 p-2.5 font-semibold text-slate-900">{row.val || ''}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
               {/* PART 2: ACADEMIC QUALIFICATIONS */}
               <section className="space-y-4 pt-4">
                 <h3 className="flex items-center gap-2 bg-slate-100 text-black border border-slate-300 px-4 py-1.5 font-bold uppercase tracking-widest text-[11pt] skew-x-[-10deg]">
@@ -401,36 +431,6 @@ export const ApplicationPreviewModal: React.FC<Props> = ({ application, drive, o
                     </div>
                   </div>
                 )}
-              </section>
-
-              {/* PRESENT EMPLOYMENT DETAILS */}
-              <section className="space-y-4 pt-4">
-                <h3 className="flex items-center gap-2 bg-slate-100 text-black border border-slate-300 px-4 py-1.5 font-bold uppercase tracking-widest text-[11pt] skew-x-[-10deg]">
-                  <span className="skew-x-[10deg]">Present Employment Details</span>
-                </h3>
-                <div className="overflow-hidden border border-slate-900 rounded-lg">
-                  <table className="w-full border-collapse text-[9pt] font-sans">
-                    <tbody className="divide-y divide-slate-200">
-                      {[
-                        { label: 'Name of the Post', val: application.presentEmploymentDetails?.postName },
-                        { label: 'Type of appointment', val: application.presentEmploymentDetails?.appointmentType },
-                        { label: 'Date of Appointment', val: application.presentEmploymentDetails?.dateOfAppointment },
-                        { label: "Employer's Name", val: application.presentEmploymentDetails?.employerName },
-                        { label: 'Pay Band and Grade Pay(6th CPC)/Equivalent', val: application.presentEmploymentDetails?.payBandAndGradePay },
-                        { label: 'Pay Level/Equivalent', val: application.presentEmploymentDetails?.payLevel },
-                        { label: 'Gross Emoluments', val: application.presentEmploymentDetails?.grossEmoluments },
-                        { label: 'Age of retirement in the Present Post', val: application.presentEmploymentDetails?.retirementAge },
-                        { label: 'Date of retirement in the Present Post', val: application.presentEmploymentDetails?.retirementDate },
-                        { label: 'Whether you are receiving any pension', val: application.presentEmploymentDetails?.receivingPension },
-                      ].map((row, idx) => (
-                        <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40'}>
-                          <td className="w-1/2 p-2.5 border-r border-slate-300 font-bold text-slate-800">{row.label}</td>
-                          <td className="w-1/2 p-2.5 font-semibold text-slate-900">{row.val || ''}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
               </section>
 
               {/* PART 3: WORK EXPERIENCE */}
@@ -713,22 +713,38 @@ export const ApplicationPreviewModal: React.FC<Props> = ({ application, drive, o
               {/* PART 5: REFEREES */}
               <section className="space-y-4 pt-4">
                 <h3 className="bg-slate-100 text-black border border-slate-300 px-4 py-1.5 font-bold uppercase tracking-widest text-[10pt]">Professional Referees</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  {application.referees?.map((ref, idx) => (
-                    <div key={idx} className="border border-slate-300 p-4 rounded-xl bg-white shadow-sm flex flex-col gap-1">
-                      <div className="flex justify-between items-start mb-1">
-                        <span className="font-black uppercase text-slate-900 text-[10pt] leading-none">{ref.name}</span>
-                        <span className="bg-slate-100 text-slate-500 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter">Referee #{idx+1}</span>
-                      </div>
-                      <span className="text-indigo-700 font-black text-[9pt] uppercase leading-tight">{ref.designation}</span>
-                      <p className="text-[8pt] text-slate-500 leading-tight italic line-clamp-2">{ref.address}</p>
-                      <div className="mt-2 flex gap-3 text-[8pt] font-bold text-slate-800">
-                        <span className="flex items-center gap-1"><Mail className="w-2.5 h-2.5 text-slate-400" /> {ref.email}</span>
-                        <span className="flex items-center gap-1"><Phone className="w-2.5 h-2.5 text-slate-400" /> {ref.mobile}</span>
-                      </div>
+                {(() => {
+                  const filledReferees = (application.referees || []).filter(
+                    (ref) =>
+                      ref.name?.trim() ||
+                      ref.designation?.trim() ||
+                      ref.email?.trim() ||
+                      ref.mobile?.trim() ||
+                      ref.address?.trim()
+                  );
+                  return (
+                    <div className="grid grid-cols-2 gap-4">
+                      {filledReferees.length > 0 ? (
+                        filledReferees.map((ref, idx) => (
+                          <div key={idx} className="border border-slate-300 p-4 rounded-xl bg-white shadow-sm flex flex-col gap-1">
+                            <div className="flex justify-between items-start gap-2 mb-1">
+                              <span className="font-black uppercase text-slate-900 text-[10pt] leading-tight">{ref.name || '-'}</span>
+                              <span className="bg-slate-100 text-slate-500 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter shrink-0">Referee #{idx + 1}</span>
+                            </div>
+                            <span className="text-indigo-700 font-black text-[9pt] uppercase leading-tight">{ref.designation || '-'}</span>
+                            <p className="text-[8pt] text-slate-600 leading-snug italic whitespace-pre-wrap">{ref.address || '-'}</p>
+                            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[8pt] font-bold text-slate-800">
+                              <span className="flex items-center gap-1"><Mail className="w-2.5 h-2.5 text-slate-400 shrink-0" /> {ref.email || '-'}</span>
+                              <span className="flex items-center gap-1"><Phone className="w-2.5 h-2.5 text-slate-400 shrink-0" /> {ref.mobile || '-'}</span>
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="col-span-2 text-center p-4 border border-dashed rounded-lg text-slate-300 font-bold uppercase text-[10px]">No referees provided</div>
+                      )}
                     </div>
-                  )) || <div className="col-span-2 text-center p-4 border border-dashed rounded-lg text-slate-300 font-bold uppercase text-[10px]">No referees provided</div>}
-                </div>
+                  );
+                })()}
               </section>
 
               {/* PART 6: DECLARATION & SIGNATURE */}

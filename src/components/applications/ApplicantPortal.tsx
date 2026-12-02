@@ -573,7 +573,19 @@ export const ApplicantPortal: React.FC = () => {
         if (Object.keys(miscUpdates).length > 0) {
           setExtraMisc(prev => ({ ...prev, ...miscUpdates }));
         }
-        if (draftApp.referees) setReferees(draftApp.referees);
+        if (draftApp.referees && draftApp.referees.length > 0) {
+          const loaded = draftApp.referees.map((r) => ({
+            name: r.name || '',
+            designation: r.designation || '',
+            address: r.address || '',
+            email: r.email || '',
+            mobile: r.mobile || '',
+          }));
+          while (loaded.length < 2) {
+            loaded.push({ name: '', designation: '', address: '', email: '', mobile: '' });
+          }
+          setReferees(loaded);
+        }
         if (draftApp.languages) setLanguages(draftApp.languages);
         if (draftApp.presentEmploymentDetails) {
           setPresentEmploymentDetails(prev => ({
@@ -3458,7 +3470,7 @@ export const ApplicantPortal: React.FC = () => {
                       <span>Miscellaneous Information &amp; Disclosures</span>
                     </h3>
                     <p className="text-xs text-blue-700 mt-0.5 font-medium">
-                      Provide joining notice timeline, statement of suitability, language proficiency, statutory disclosures, and two professional referees.
+                      Provide joining notice timeline, statement of suitability, language proficiency, statutory disclosures, and professional referees.
                     </p>
                   </div>
                   <span className="text-[11px] font-medium text-slate-500 whitespace-nowrap">
@@ -3729,33 +3741,80 @@ export const ApplicantPortal: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Referees Section (Zero Numbering) */}
+                {/* Referees Section */}
                 <div className="space-y-4 pt-4 border-t border-slate-200">
-                  <div className="flex items-start gap-2.5 border-b border-blue-100 pb-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
-                      <Users className="w-4 h-4" />
-                    </span>
-                    <div>
-                      <h4 className="text-sm font-bold text-blue-700">
-                        Two Referees Familiar With Your Profile <RequiredMark />
-                      </h4>
-                      <p className="text-xs text-blue-700 font-medium">Provide contact details for two senior academic or professional referees (not related by blood/marriage).</p>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {referees.map((ref, idx) => (
-                      <div key={idx} className="p-5 bg-slate-50/70 border border-slate-200 rounded-xl space-y-4">
-                        <div className="flex items-center gap-2 border-b border-blue-100 pb-2.5">
-                          <span className="w-6 h-6 rounded-md bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                            <UserCheck className="w-3.5 h-3.5" />
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 pb-3">
+                    <div className="flex items-start gap-2.5">
+                      <span className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <Users className="w-4 h-4" />
+                      </span>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h4 className="text-sm font-bold text-blue-700">
+                            Referees Familiar With Your Profile <RequiredMark />
+                          </h4>
+                          <span className="text-[11px] font-semibold text-slate-500">
+                            ({referees.length} {referees.length === 1 ? 'Referee' : 'Referees'})
                           </span>
-                          <h5 className="text-sm font-bold text-blue-700">
-                            {idx === 0 ? 'Primary Referee' : idx === 1 ? 'Secondary Referee' : 'Additional Referee'}
-                            {idx < 2 && <RequiredMark />}
-                          </h5>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div className="sm:col-span-2">
+                        <p className="text-xs text-blue-700 font-medium">
+                          Provide contact details for at least two senior academic or professional referees (not related by blood/marriage). Click &ldquo;Add More&rdquo; to include additional referees.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setReferees([
+                          ...referees,
+                          { name: '', designation: '', address: '', email: '', mobile: '' },
+                        ])
+                      }
+                      className="px-3.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold inline-flex items-center gap-1.5 transition whitespace-nowrap"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add More</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    {referees.map((ref, idx) => (
+                      <div
+                        key={idx}
+                        className="bg-white border border-slate-200 rounded-xl shadow-xs hover:border-blue-300 transition-colors overflow-hidden flex flex-col"
+                      >
+                        <div className="px-4 py-3 bg-slate-50/90 border-b border-slate-200 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <div className="min-w-0">
+                              <h5 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-1">
+                                <span>
+                                  {idx === 0 ? 'Primary Referee' : idx === 1 ? 'Secondary Referee' : `Referee ${idx + 1}`}
+                                </span>
+                                {idx < 2 && <RequiredMark />}
+                              </h5>
+                              <span className="text-[11px] font-medium text-slate-500">
+                                {idx < 2 ? 'Mandatory reference' : 'Additional reference (optional)'}
+                              </span>
+                            </div>
+                          </div>
+                          {idx >= 2 && (
+                            <button
+                              type="button"
+                              onClick={() => setReferees(referees.filter((_, i) => i !== idx))}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition shrink-0"
+                              title="Remove referee"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              <span>Remove</span>
+                            </button>
+                          )}
+                        </div>
+
+                        <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+                          <div>
                             <label className={formLabelClass}>
                               Full Name {idx < 2 && <RequiredMark />}
                             </label>
@@ -3766,7 +3825,7 @@ export const ApplicantPortal: React.FC = () => {
                               value={ref.name}
                               onChange={(e) => {
                                 const newRefs = [...referees];
-                                newRefs[idx].name = e.target.value;
+                                newRefs[idx] = { ...newRefs[idx], name: e.target.value };
                                 setReferees(newRefs);
                               }}
                               className={formInputClass}
@@ -3783,7 +3842,24 @@ export const ApplicantPortal: React.FC = () => {
                               value={ref.designation}
                               onChange={(e) => {
                                 const newRefs = [...referees];
-                                newRefs[idx].designation = e.target.value;
+                                newRefs[idx] = { ...newRefs[idx], designation: e.target.value };
+                                setReferees(newRefs);
+                              }}
+                              className={formInputClass}
+                            />
+                          </div>
+                          <div>
+                            <label className={formLabelClass}>
+                              Email Address {idx < 2 && <RequiredMark />}
+                            </label>
+                            <input
+                              type="email"
+                              required={idx < 2}
+                              placeholder="referee@institution.edu"
+                              value={ref.email}
+                              onChange={(e) => {
+                                const newRefs = [...referees];
+                                newRefs[idx] = { ...newRefs[idx], email: e.target.value };
                                 setReferees(newRefs);
                               }}
                               className={formInputClass}
@@ -3800,27 +3876,10 @@ export const ApplicantPortal: React.FC = () => {
                               value={ref.mobile}
                               onChange={(e) => {
                                 const newRefs = [...referees];
-                                newRefs[idx].mobile = e.target.value;
+                                newRefs[idx] = { ...newRefs[idx], mobile: e.target.value };
                                 setReferees(newRefs);
                               }}
                               className={`${formInputClass} font-mono tabular-nums`}
-                            />
-                          </div>
-                          <div className="sm:col-span-2">
-                            <label className={formLabelClass}>
-                              Email Address {idx < 2 && <RequiredMark />}
-                            </label>
-                            <input
-                              type="email"
-                              required={idx < 2}
-                              placeholder="referee@institution.edu"
-                              value={ref.email}
-                              onChange={(e) => {
-                                const newRefs = [...referees];
-                                newRefs[idx].email = e.target.value;
-                                setReferees(newRefs);
-                              }}
-                              className={formInputClass}
                             />
                           </div>
                           <div className="sm:col-span-2">
@@ -3832,7 +3891,7 @@ export const ApplicantPortal: React.FC = () => {
                               value={ref.address}
                               onChange={(e) => {
                                 const newRefs = [...referees];
-                                newRefs[idx].address = e.target.value;
+                                newRefs[idx] = { ...newRefs[idx], address: e.target.value };
                                 setReferees(newRefs);
                               }}
                               rows={2}
@@ -3843,6 +3902,22 @@ export const ApplicantPortal: React.FC = () => {
                         </div>
                       </div>
                     ))}
+                  </div>
+
+                  <div className="flex justify-center pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setReferees([
+                          ...referees,
+                          { name: '', designation: '', address: '', email: '', mobile: '' },
+                        ])
+                      }
+                      className="w-full py-2.5 px-4 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/40 hover:bg-indigo-50 text-indigo-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Add More Referee</span>
+                    </button>
                   </div>
                 </div>
 
